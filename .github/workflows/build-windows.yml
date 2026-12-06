@@ -1,0 +1,17 @@
+name: build-windows
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure
+        run: cmake --preset windows-x64
+      - name: Build
+        run: cmake --build --preset windows-x64 --config RelWithDebInfo
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ioscam-windows-x64
+          path: build_x64/RelWithDebInfo/ioscam.dll

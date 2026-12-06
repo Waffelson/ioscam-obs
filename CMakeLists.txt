@@ -34,6 +34,11 @@ if(ENABLE_QT)
   )
 endif()
 
-target_sources(${CMAKE_PROJECT_NAME} PRIVATE src/plugin-main.c)
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake/finders")
+find_package(FFmpeg REQUIRED COMPONENTS avcodec avutil)
+set(CMAKE_CXX_STANDARD 17)
+
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE src/plugin-main.cpp)
+target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE FFmpeg::avcodec FFmpeg::avutil ws2_32)
 
 set_target_properties_plugin(${CMAKE_PROJECT_NAME} PROPERTIES OUTPUT_NAME ${_name})
